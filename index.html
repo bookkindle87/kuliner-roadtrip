@@ -666,7 +666,7 @@ function normalizeRestoItem(raw, idx) {
   let zone = String(get('zone', 'Zona Key', 'Wilayah') || '').trim();
   const areaLower = areaRaw.toLowerCase();
   if (!ZONES_META[zone]) {
-    if (areaLower.includes('lintas jawa') || /probolinggo|situbondo|pasir putih|banyuwangi|ketapang|malang|surabaya/i.test(areaLower)) {
+    if (areaLower.includes('lintas jawa') || /probolinggo|situbondo|pasir putih|banyuwangi|ketapang|malang|surabaya|paiton|kraksaan|leces|banyuglugur/i.test(areaLower)) {
       zone = 'Lintas Jawa';
     } else if (/gilimanuk|melaya|negara|medewi|balian|tabanan|bali barat/i.test(areaLower)) {
       zone = 'Bali Barat';
@@ -677,9 +677,9 @@ function normalizeRestoItem(raw, idx) {
     }
   }
 
-  const categoryRaw = String(get('category', 'Category', 'Kategori') || '').trim();
+  const categoryRaw = String(get('category', 'Category', 'Kategori', 'badge', 'Badge') || '').trim();
   const category = categoryRaw.split('•')[0].trim() || 'Makan Keluarga';
-  const parkingNotes = String(get('parking', 'Parking & Notes', 'Catatan Khusus') || '');
+  const parkingNotes = String(get('parking_notes', 'parking', 'Parking & Notes', 'Catatan Khusus') || '').trim();
   const combinedFacText = `${categoryRaw} ${parkingNotes}`.toLowerCase();
 
   return {
@@ -692,19 +692,19 @@ function normalizeRestoItem(raw, idx) {
     no305: Number(get('no305', 'No. 305')) || id,
     kode,
     category,
-    hasAc: Boolean(raw.hasAc) || combinedFacText.includes('❄️') || combinedFacText.includes('ac'),
-    hasPlayground: Boolean(raw.hasPlayground) || combinedFacText.includes('🛝') || combinedFacText.includes('playground'),
-    hasParkirLuas: Boolean(raw.hasParkirLuas) || combinedFacText.includes('🚗') || combinedFacText.includes('parkir luas'),
-    hasTepiPantai: Boolean(raw.hasTepiPantai) || combinedFacText.includes('🏖️') || combinedFacText.includes('tepi pantai'),
-    rating: String(get('rating', 'Rating') || ''),
-    ratingDetail: String(get('ratingDetail', 'rating_detail', 'Rating Detail') || ''),
-    price: String(get('price', 'Price Range', 'Harga') || ''),
-    hours: String(get('hours', 'Opening Hours', 'Jam Buka') || ''),
-    route: String(get('route', 'Route & Travel Time', 'Waktu 2 Arah') || ''),
+    hasAc: Boolean(raw && raw.hasAc) || combinedFacText.includes('❄️') || /\bac\b/.test(combinedFacText),
+    hasPlayground: Boolean(raw && raw.hasPlayground) || combinedFacText.includes('🛝') || combinedFacText.includes('playground'),
+    hasParkirLuas: Boolean(raw && raw.hasParkirLuas) || combinedFacText.includes('🚗') || combinedFacText.includes('parkir luas'),
+    hasTepiPantai: Boolean(raw && raw.hasTepiPantai) || combinedFacText.includes('🏖️') || combinedFacText.includes('tepi pantai'),
+    rating: String(get('rating', 'Rating') || '').trim(),
+    ratingDetail: String(get('rating_detail', 'ratingDetail', 'Rating Detail') || '').trim(),
+    price: String(get('price_range', 'price', 'Price Range', 'Harga') || '').trim(),
+    hours: String(get('opening_hours', 'hours', 'Opening Hours', 'Jam Buka') || '').trim(),
+    route: String(get('route_time', 'route', 'Route & Travel Time', 'Waktu 2 Arah') || '').trim(),
     parking: parkingNotes,
-    signature: String(get('signature', 'Kid-Friendly / Signature Dishes', 'Menu Anak') || ''),
-    address: String(get('address', 'Address', 'Alamat') || ''),
-    mapsUrl: String(get('mapsUrl', 'maps_url', 'Google Maps URL') || '')
+    signature: String(get('kid_menu', 'signature', 'Kid-Friendly / Signature Dishes', 'Menu Anak') || '').trim(),
+    address: String(get('address', 'Address', 'Alamat') || '').trim(),
+    mapsUrl: String(get('maps_url', 'mapsUrl', 'Google Maps URL') || '').trim()
   };
 }
 
