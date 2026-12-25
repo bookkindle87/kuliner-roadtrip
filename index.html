@@ -708,6 +708,37 @@ function normalizeRestoItem(raw, idx) {
   };
 }
 
+  const categoryRaw = String(get('category', 'Category', 'Kategori', 'badge', 'Badge') || '').trim();
+  const category = categoryRaw.split('•')[0].trim() || 'Makan Keluarga';
+  const parkingNotes = String(get('parking_notes', 'parking', 'Parking & Notes', 'Catatan Khusus') || '').trim();
+  const combinedFacText = `${categoryRaw} ${parkingNotes}`.toLowerCase();
+
+  return {
+    id,
+    visited: toBool(get('visited', 'Visited')),
+    tersimpan: toBool(get('tersimpan', 'Tersimpan')),
+    name,
+    zone,
+    area: areaRaw,
+    no305: Number(get('no305', 'No. 305')) || id,
+    kode,
+    category,
+    hasAc: Boolean(raw && raw.hasAc) || combinedFacText.includes('❄️') || /\bac\b/.test(combinedFacText),
+    hasPlayground: Boolean(raw && raw.hasPlayground) || combinedFacText.includes('🛝') || combinedFacText.includes('playground'),
+    hasParkirLuas: Boolean(raw && raw.hasParkirLuas) || combinedFacText.includes('🚗') || combinedFacText.includes('parkir luas'),
+    hasTepiPantai: Boolean(raw && raw.hasTepiPantai) || combinedFacText.includes('🏖️') || combinedFacText.includes('tepi pantai'),
+    rating: String(get('rating', 'Rating') || '').trim(),
+    ratingDetail: String(get('rating_detail', 'ratingDetail', 'Rating Detail') || '').trim(),
+    price: String(get('price_range', 'price', 'Price Range', 'Harga') || '').trim(),
+    hours: String(get('opening_hours', 'hours', 'Opening Hours', 'Jam Buka') || '').trim(),
+    route: String(get('route_time', 'route', 'Route & Travel Time', 'Waktu 2 Arah') || '').trim(),
+    parking: parkingNotes,
+    signature: String(get('kid_menu', 'signature', 'Kid-Friendly / Signature Dishes', 'Menu Anak') || '').trim(),
+    address: String(get('address', 'Address', 'Alamat') || '').trim(),
+    mapsUrl: String(get('maps_url', 'mapsUrl', 'Google Maps URL') || '').trim()
+  };
+}
+
 function updatePickedUI() {
   const arr = Array.from(pickedCodes);
   const btn = document.getElementById('btnOnlyPicked');
